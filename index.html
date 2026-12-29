@@ -6,7 +6,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#0f172a">
-  <link rel="manifest" href='data:application/manifest+json,{"name":"Maa Ganga CSC Dashboard","short_name":"MaaGangaCSC","start_url":".","display":"standalone","background_color":"#0f172a","theme_color":"#0f172a","icons":[{"src":"https://lh3.googleusercontent.com/d/1AVhGGj41J973HK0KgI1im5JJwJZsKhJR","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"https://lh3.googleusercontent.com/d/1AVhGGj41J973HK0KgI1im5JJwJZsKhJR","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}'>
+  <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1AVhGGj41J973HK0KgI1im5JJwJZsKhJR">
   <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1AVhGGj41J973HK0KgI1im5JJwJZsKhJR">
   <title>Maa Ganga CSC Dashboard</title>
@@ -645,7 +645,7 @@
         <button type="button" class="drawer-menu-item" onclick="openAppSection('quick-notes-sec'); closeSideMenu();">📌 <span>क्विक नोट्स (Notes)</span></button>
         <button type="button" class="drawer-menu-item" onclick="openThemeSelectorModal(); closeSideMenu();">🎨 <span>थीम व कलर बदलें</span></button>
         <button type="button" class="drawer-menu-item text-warning" onclick="lockAppInstantly(); closeSideMenu();">🔒 <span>ऐप लॉक करें</span></button>
-        <button type="button" class="drawer-menu-item text-success d-none" id="installAppBtn" onclick="installPwaApp(); closeSideMenu();">📲 <span>Install App</span></button>
+        <button type="button" class="drawer-menu-item text-success" id="installAppBtn" onclick="installPwaApp(); closeSideMenu();">📲 <span>Install App</span></button>
         <button type="button" class="drawer-menu-item text-danger" onclick="logoutUserSession(); closeSideMenu();">🚪 <span>Logout</span></button>
       </div>
 
@@ -3359,6 +3359,19 @@
             renderStockTable(d);
           }
         }).getStockDetails();
+      } else if (SCRIPT_WEB_APP_URL) {
+        fetch(SCRIPT_WEB_APP_URL + "?action=getStockDetails")
+          .then(function(res) { return res.json(); })
+          .then(function(d) {
+            var list = typeof d === 'string' ? JSON.parse(d) : d;
+            if (Array.isArray(list) && list.length) {
+              globalStockData = list;
+              localStorage.setItem("cache_stock_data", JSON.stringify(list));
+              populateSheetGroupDropdown(list);
+              populateProductDropdownByCategory('ALL');
+              renderStockTable(list);
+            }
+          }).catch(function() {});
       }
     }
 
@@ -3502,13 +3515,51 @@
     }
 
     function fetchAllHistoryFromSheet() {
+      // Cache se turant dikhayein taaki screen khali na lage
+      try {
+        var ct = localStorage.getItem("cache_txn_history");
+        if (ct) { globalTxnHistory = JSON.parse(ct); renderTxnHistoryTable(); calculateDayEndCash(); }
+        var ci = localStorage.getItem("cache_inv_history");
+        if (ci) { globalInvoiceHistory = JSON.parse(ci); renderInvoiceHistoryTable(); loadUdharKhataData(); updateAllTabsOverview(); }
+      } catch(e) {}
+
       if (typeof google !== 'undefined' && google.script && google.script.run) {
         google.script.run.withSuccessHandler(function(r) {
-          try { globalTxnHistory = JSON.parse(r || "[]"); renderTxnHistoryTable(); calculateDayEndCash(); } catch(e) {}
+          try {
+            globalTxnHistory = JSON.parse(r || "[]");
+            localStorage.setItem("cache_txn_history", JSON.stringify(globalTxnHistory));
+            renderTxnHistoryTable(); calculateDayEndCash();
+          } catch(e) {}
         }).getTxnHistory(0);
         google.script.run.withSuccessHandler(function(r) {
-          try { globalInvoiceHistory = JSON.parse(r || "[]"); renderInvoiceHistoryTable(); loadUdharKhataData(); updateAllTabsOverview(); } catch(e) {}
+          try {
+            globalInvoiceHistory = JSON.parse(r || "[]");
+            localStorage.setItem("cache_inv_history", JSON.stringify(globalInvoiceHistory));
+            renderInvoiceHistoryTable(); loadUdharKhataData(); updateAllTabsOverview();
+          } catch(e) {}
         }).getInvoiceHistory(0);
+      } else if (SCRIPT_WEB_APP_URL) {
+        fetch(SCRIPT_WEB_APP_URL + "?action=getTxnHistory&offset=0")
+          .then(function(res) { return res.json(); })
+          .then(function(data) {
+            var list = typeof data === 'string' ? JSON.parse(data) : data;
+            if (Array.isArray(list)) {
+              globalTxnHistory = list;
+              try { localStorage.setItem("cache_txn_history", JSON.stringify(list)); } catch(e) {}
+              renderTxnHistoryTable(); calculateDayEndCash();
+            }
+          }).catch(function() {});
+
+        fetch(SCRIPT_WEB_APP_URL + "?action=getInvoiceHistory&offset=0")
+          .then(function(res) { return res.json(); })
+          .then(function(data) {
+            var list = typeof data === 'string' ? JSON.parse(data) : data;
+            if (Array.isArray(list)) {
+              globalInvoiceHistory = list;
+              try { localStorage.setItem("cache_inv_history", JSON.stringify(list)); } catch(e) {}
+              renderInvoiceHistoryTable(); loadUdharKhataData(); updateAllTabsOverview();
+            }
+          }).catch(function() {});
       }
     }
 
@@ -5066,6 +5117,13 @@ txnExportList.forEach(function(item, index) {
           if (btn) btn.classList.add('d-none');
         }
         deferredInstallPrompt = null;
+      });
+    }
+
+    // Service Worker Register (Chrome Install App ke liye zaroori)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('./sw.js').catch(function() {});
       });
     }
 
