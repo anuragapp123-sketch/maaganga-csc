@@ -138,13 +138,18 @@
       box-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
     }
     .header-logo {
-      height: 34px;
-      width: 34px;
+      height: 36px;
+      width: 36px;
+      min-width: 36px;
+      min-height: 36px;
       border-radius: 50%;
       border: 2px solid #38bdf8;
-      object-fit: cover;
+      object-fit: contain;
+      padding: 2px;
       background: #ffffff;
       flex-shrink: 0;
+      display: block;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
     }
     .header-title {
       color: #ffffff;
@@ -475,6 +480,21 @@
     }
     .custom-toast.show { bottom: 82px; }
 
+    /* Dark Mode Theme */
+    body.dark-mode, body.dark-mode .app-mobile-frame { background-color: #0b1120 !important; color: #f1f5f9 !important; }
+    body.dark-mode .card, body.dark-mode .app-bottom-nav, body.dark-mode .app-side-drawer, body.dark-mode .modal-content {
+      background-color: #1e293b !important; color: #f1f5f9 !important; border-color: #334155 !important;
+    }
+    body.dark-mode .bg-white, body.dark-mode .bg-light { background-color: #0f172a !important; color: #f1f5f9 !important; border-color: #334155 !important; }
+    body.dark-mode .text-dark { color: #f8fafc !important; }
+    body.dark-mode .text-muted, body.dark-mode .text-secondary { color: #cbd5e1 !important; }
+    body.dark-mode .form-control, body.dark-mode .form-select {
+      background-color: #0f172a !important; color: #f8fafc !important; border-color: #475569 !important;
+    }
+    body.dark-mode .drawer-menu-item { color: #f1f5f9 !important; }
+    body.dark-mode .nav-btn { color: #cbd5e1 !important; }
+    body.dark-mode .nav-btn.active { background: #1d4ed8 !important; color: #ffffff !important; }
+
     /* Utilities */
     .cursor-pointer { cursor: pointer; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -562,7 +582,7 @@
       </div>
 
       <div class="d-inline-block mb-2">
-        <img src="https://lh3.googleusercontent.com/d/1AVhGGj41J973HK0KgI1im5JJwJZsKhJR" alt="Logo" style="width: 72px; height: 72px; border-radius: 50%; border: 3.5px solid #2563eb; object-fit: cover; box-shadow: 0 8px 20px rgba(37,99,235,0.25);">
+        <img src="https://lh3.googleusercontent.com/d/1AVhGGj41J973HK0KgI1im5JJwJZsKhJR" alt="Logo" style="width: 68px; height: 68px; border-radius: 50%; border: 3px solid #2563eb; object-fit: contain; padding: 3px; background: #ffffff; box-shadow: 0 6px 16px rgba(37,99,235,0.22);">
       </div>
 
       <h5 class="fw-bold text-dark m-0" style="font-size: 1.12rem;">माँ गंगा Jan Seva Kendra</h5>
@@ -624,7 +644,7 @@
     <div id="sideDrawerMenu" class="app-side-drawer">
       <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-3">
         <div class="d-flex align-items-center gap-2">
-          <img src="https://lh3.googleusercontent.com/d/1AVhGGj41J973HK0KgI1im5JJwJZsKhJR" style="width:36px; height:36px; border-radius:50%; border:2px solid #2563eb; object-fit:cover;">
+          <img src="https://lh3.googleusercontent.com/d/1AVhGGj41J973HK0KgI1im5JJwJZsKhJR" style="width:36px; height:36px; min-width:36px; border-radius:50%; border:2px solid #2563eb; object-fit:contain; padding:2px; background:#ffffff;">
           <div>
             <strong class="d-block text-dark" style="font-size:12.5px;">माँ गंगा जन सेवा केंद्र</strong>
             <small class="text-muted" style="font-size:9.5px;">सुविधा व सेटिंग्स मेन्यू</small>
@@ -666,6 +686,7 @@
           </div>
         </div>
         <div class="d-flex align-items-center gap-1.5 flex-shrink-0">
+          <button type="button" id="darkModeToggleBtn" class="btn btn-sm text-white py-0.5 px-2" style="font-size: 11px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.28);" onclick="toggleDarkMode()" title="Dark Mode">🌙</button>
           <button type="button" class="btn btn-sm text-white py-0.5 px-2" style="font-size: 11px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.28);" onclick="lockAppInstantly()" title="ऐप लॉक करें">🔒</button>
           <span class="badge bg-warning text-dark fw-bold px-1.5 py-0.5" style="font-size: 8.5px;">LIVE</span>
         </div>
@@ -708,6 +729,17 @@
                   <small class="text-truncate d-block" id="userLiveLocationText">📍 Mainpuri, Uttar Pradesh</small>
                 </div>
               </div>
+            </div>
+          </div>
+
+          <!-- Aaj Ka Live Score Strip -->
+          <div class="card p-2 border-0 mb-2.5 text-center" style="background: linear-gradient(90deg, #eff6ff 0%, #f0fdf4 100%);">
+            <div class="d-flex justify-content-around align-items-center" style="font-size: 10px;">
+              <div><span class="text-muted">आज के ग्राहक:</span> <strong class="text-primary" id="starTodayCustCount">0</strong></div>
+              <div class="border-end" style="height:14px;"></div>
+              <div><span class="text-muted">AePS:</span> <strong class="text-success" id="starTodayAeps">₹0</strong></div>
+              <div class="border-end" style="height:14px;"></div>
+              <div><span class="text-muted">Bills:</span> <strong class="text-dark" id="starTodayBills">₹0</strong></div>
             </div>
           </div>
 
@@ -810,9 +842,13 @@
             <!-- Compact Cash Closing Summary -->
             <div class="col-12">
               <div class="card p-2.5 m-0">
-                <div class="d-flex justify-content-between align-items-center mb-2">
+                <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-1">
                   <span class="fw-bold text-dark" style="font-size:11px;">🧮 गल्ले की नकद स्थिति</span>
-                  <button type="button" class="btn btn-sm btn-light border py-0 px-2 fw-bold text-primary" style="font-size:9.5px; border-radius:8px;" onclick="calculateDayEndCash()">🔄 रिफ्रेश</button>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-sm btn-outline-primary py-0 px-1.5 fw-bold" style="font-size:9px; border-radius:8px;" onclick="openCashNoteCounterModal()">💵 नोट गिनें</button>
+                    <button type="button" class="btn btn-sm text-white py-0 px-1.5 fw-bold" style="font-size:9px; border-radius:8px; background:#25D366; border:none;" onclick="sendDayCloseWhatsAppReport()">📊 दुकान बंद</button>
+                    <button type="button" class="btn btn-sm btn-light border py-0 px-1.5 fw-bold text-primary" style="font-size:9px; border-radius:8px;" onclick="calculateDayEndCash()">🔄</button>
+                  </div>
                 </div>
                 <div class="row g-2 text-center">
                   <div class="col-4">
@@ -1904,7 +1940,10 @@
         <div class="modal-footer bg-white py-2 px-3 border-top d-flex justify-content-between align-items-center">
           <div class="d-flex align-items-center gap-2 m-0">
             <button type="button" class="btn btn-sm text-white fw-bold d-inline-flex align-items-center gap-1 px-2.5 py-1.5" style="font-size: 11px; border-radius: 20px; background-color: #25D366; border: none;" onclick="sendModalDetailsToWhatsApp()" title="WhatsApp पर भेजें">
-              <span style="font-size: 13px; line-height: 1;">💬</span><span>WhatsApp</span>
+              <span style="font-size: 13px; line-height: 1;">💬</span><span>WA</span>
+            </button>
+            <button type="button" class="btn btn-sm btn-dark fw-bold d-inline-flex align-items-center gap-1 px-2.5 py-1.5" style="font-size: 11px; border-radius: 20px;" onclick="sendModalDetailsToSMS()" title="SMS भेजें">
+              <span style="font-size: 13px; line-height: 1;">✉️</span><span>SMS</span>
             </button>
             <button type="button" class="btn btn-sm btn-outline-primary fw-bold d-inline-flex align-items-center gap-1 px-2.5 py-1.5" style="font-size: 11px; border-radius: 20px;" onclick="downloadModalAsImage()" title="रसीद डाउनलोड करें">
               <span style="font-size: 13px; line-height: 1;">⬇️</span><span>Save</span>
@@ -2658,8 +2697,9 @@
       if (!data.name) return alert("⚠️ ग्राहक का नाम दर्ज करें!");
       if (!data.txnId) return alert("⚠️ RRN / UTR नंबर दर्ज करें!");
 
-      // Duplicate RRN / UTR Validation
-      var isDupTxn = (globalTxnHistory || []).some(function(t) {
+      // Duplicate RRN / UTR Validation (Edit mode me khud ki entry ko skip karega)
+      var isDupTxn = (globalTxnHistory || []).some(function(t, i) {
+        if (editingTxnIndex > -1 && i === editingTxnIndex) return false;
         return String(t.txnId || '').trim().toUpperCase() === data.txnId;
       });
       if (isDupTxn) {
@@ -2667,7 +2707,16 @@
         return alert("⚠️ यह RRN / UTR (" + data.txnId + ") पहले से सेव है! डुप्लीकेट एंट्री नहीं होगी।");
       }
 
-      globalTxnHistory.unshift(data);
+      var isEditing = (editingTxnIndex > -1 && globalTxnHistory[editingTxnIndex]);
+      if (isEditing) {
+        // Purani date barkarar rakhein
+        data.date = globalTxnHistory[editingTxnIndex].date || data.date;
+        globalTxnHistory[editingTxnIndex] = data;
+      } else {
+        globalTxnHistory.unshift(data);
+      }
+
+      try { localStorage.setItem("cache_txn_history", JSON.stringify(globalTxnHistory)); } catch(e) {}
       renderTxnHistoryTable();
       updateAllTabsOverview();
       calculateDayEndCash();
@@ -2678,12 +2727,31 @@
       var pImg = document.getElementById("nativePreviewImg");
       if (pImg) pImg.src = "https://cdn-icons-png.flaticon.com/512/847/847969.png";
 
-      if (navigator.onLine) {
-        if (typeof google !== 'undefined' && google.script && google.script.run) google.script.run.saveTransaction(data);
-        else fetch(SCRIPT_WEB_APP_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "saveTxn", data: data }) }).catch(function() { saveToOfflineQueue(data); });
+      var wasEditing = isEditing;
+      var oldIdForServer = editingOldTxnId;
+      editingTxnIndex = -1;
+      editingOldTxnId = "";
+      var saveBtnReset = document.getElementById("saveTxnBtn");
+      if (saveBtnReset) {
+        saveBtnReset.innerHTML = "💾 लेन-देन सुरक्षित सेव करें";
+        saveBtnReset.className = "btn btn-primary w-100 fw-bold py-2.5 shadow-sm";
+      }
 
-        speakHindiAlert("माँ गंगा जन सेवा केंद्र में " + data.amount + " रुपये का लेन-देन सेव हुआ।");
-        alert("✅ Transaction Saved!");
+      if (navigator.onLine) {
+        if (wasEditing) {
+          if (typeof google !== 'undefined' && google.script && google.script.run && typeof google.script.run.updateTxnRecord === 'function') {
+            google.script.run.updateTxnRecord(oldIdForServer, data);
+          } else {
+            fetch(SCRIPT_WEB_APP_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "updateTxn", oldTxnId: oldIdForServer, data: data }) }).catch(function() {});
+          }
+          speakHindiAlert(data.name + " जी का लेन-देन अपडेट हो गया।");
+          alert("✅ Transaction Updated!");
+        } else {
+          if (typeof google !== 'undefined' && google.script && google.script.run) google.script.run.saveTransaction(data);
+          else fetch(SCRIPT_WEB_APP_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "saveTxn", data: data }) }).catch(function() { saveToOfflineQueue(data); });
+          speakHindiAlert(data.name + " जी का " + data.amount + " रुपये का लेन-देन सफलतापूर्वक सेव हो गया।");
+          alert("✅ Transaction Saved!");
+        }
 
         setTimeout(function() {
           openTxnDetailsModal(0);
@@ -2710,7 +2778,7 @@
       list.forEach(function(row) {
         var idx = globalTxnHistory.indexOf(row);
         var isCredit = /deposit|received/i.test(row.type || '');
-        ch += '<div class="d-flex align-items-center justify-content-between p-2.5 rounded-4 bg-white border cursor-pointer" onclick="openTxnDetailsModal(' + idx + ')">' +
+        ch += '<div class="d-flex align-items-center justify-content-between p-2.5 rounded-4 bg-white border cursor-pointer" style="user-select:none;-webkit-user-select:none;" onmousedown="startTxnLongPress(' + idx + ')" onmouseup="cancelTxnLongPress()" onmouseleave="cancelTxnLongPress()" ontouchstart="startTxnLongPress(' + idx + ')" ontouchend="cancelTxnLongPress()" ontouchmove="cancelTxnLongPress()" onclick="handleTxnCardClick(' + idx + ')">' +
           '<div class="d-flex align-items-center gap-2 min-w-0 flex-grow-1 pe-2">' +
             '<img src="' + fixDriveImageUrl(row.receiverPhoto) + '" style="width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;" onerror="this.src=\'https://cdn-icons-png.flaticon.com/512/847/847969.png\'">' +
             '<div class="min-w-0">' +
@@ -2728,6 +2796,239 @@
       });
       if (cardBox) cardBox.innerHTML = ch;
       if (tbody) tbody.innerHTML = rh;
+    }
+
+    var txnLongPressTimer = null;
+    var txnLongPressTriggered = false;
+
+    function startTxnLongPress(idx) {
+      txnLongPressTriggered = false;
+      clearTimeout(txnLongPressTimer);
+      txnLongPressTimer = setTimeout(function() {
+        txnLongPressTriggered = true;
+        triggerHaptic('error');
+        openTxnActionChoiceModal(idx);
+      }, 3000); // 3 second dabakar rakhne par Edit + Delete popup khulega
+    }
+
+    function openTxnActionChoiceModal(idx) {
+      var item = globalTxnHistory[idx];
+      if (!item) return;
+
+      var html =
+        '<div class="p-1 text-center">' +
+          '<div class="p-2 rounded-3 bg-light border mb-3" style="font-size:11px;">' +
+            '<strong class="text-dark d-block">' + escapeHtml(item.name || '-') + '</strong>' +
+            '<span class="text-primary fw-bold">₹' + escapeHtml(item.amount || 0) + '</span> • ' +
+            '<span class="text-muted">' + escapeHtml(item.type || '-') + '</span><br>' +
+            '<small class="text-muted">UTR/RRN: ' + escapeHtml(item.txnId || '-') + '</small>' +
+          '</div>' +
+          '<div class="d-grid gap-2">' +
+            '<button type="button" class="btn btn-primary fw-bold py-2" style="border-radius:12px;" onclick="closeModalPopup(); openEditTxnModal(' + idx + ');">✏️ इस लेन-देन को Edit करें</button>' +
+            '<button type="button" class="btn btn-danger fw-bold py-2" style="border-radius:12px;" onclick="closeModalPopup(); deleteTxnWithPin(' + idx + ');">🗑️ इस लेन-देन को Delete करें</button>' +
+          '</div>' +
+          '<small class="text-muted d-block mt-2" style="font-size:9.5px;">दोनों कार्यों के लिए PIN (414150) ज़रूरी है।</small>' +
+        '</div>';
+
+      showModalPopup("⚙️ लेन-देन विकल्प", html);
+    }
+
+    var editingTxnIndex = -1;
+    var editingOldTxnId = "";
+
+    function openEditTxnModal(idx) {
+      var item = globalTxnHistory[idx];
+      if (!item) return;
+
+      var enteredPin = prompt("🔐 लेन-देन Edit करने के लिए PIN दर्ज करें:");
+      if (enteredPin === null) return;
+      if (String(enteredPin).trim() !== "414150") {
+        triggerHaptic('error');
+        alert("❌ गलत PIN! Edit रद्द किया गया।");
+        return;
+      }
+
+      editingTxnIndex = idx;
+      editingOldTxnId = item.txnId || "";
+
+      // 1. Transaction section kholein aur top par scroll karein
+      openAppSection('transaction-sec');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // 2. Type pill select karein
+      var txnTypeVal = item.type || 'AePS Withdrawal';
+      var pillContainer = document.getElementById('txnPillContainer');
+      if (pillContainer) {
+        var btns = pillContainer.querySelectorAll('button');
+        btns.forEach(function(b) {
+          b.className = 'btn btn-sm flex-fill';
+          if (b.getAttribute('onclick') && b.getAttribute('onclick').indexOf(txnTypeVal) !== -1) {
+            b.className = 'btn btn-sm btn-primary flex-fill';
+          }
+        });
+      }
+      document.getElementById('txnType').value = txnTypeVal;
+      toggleAadhaarField();
+
+      // 3. Text fields bharein
+      document.getElementById('txnAmount').value = item.amount || '';
+      document.getElementById('txnMobile').value = item.mobile || '';
+      document.getElementById('txnName').value = item.name || '';
+      document.getElementById('txnAadhaar').value = item.aadhaar || '';
+      document.getElementById('txnId').value = item.txnId || '';
+      document.getElementById('txnRemark').value = (item.remark && item.remark !== '-') ? item.remark : '';
+
+      // 4. Gateway / Portal set karein
+      var gwSel = document.getElementById('txnGateway');
+      var gwVal = item.gateway || '';
+      var matched = false;
+      for (var i = 0; i < gwSel.options.length; i++) {
+        if (gwSel.options[i].value === gwVal) {
+          gwSel.selectedIndex = i;
+          matched = true;
+          break;
+        }
+      }
+      if (!matched && gwVal) {
+        gwSel.value = 'Other';
+        toggleOtherGatewayInput();
+        var otherInp = document.getElementById('txnGatewayOtherInput');
+        if (otherInp) otherInp.value = gwVal;
+      } else {
+        toggleOtherGatewayInput();
+      }
+
+      // 5. Photo, Slip aur Signature wapas load karein
+      receiverImageBase64 = item.receiverPhoto || "";
+      var pImg = document.getElementById("nativePreviewImg");
+      if (pImg) {
+        pImg.src = receiverImageBase64 ? fixDriveImageUrl(receiverImageBase64) : "https://cdn-icons-png.flaticon.com/512/847/847969.png";
+      }
+
+      slipImageBase64 = item.slipPhoto || "";
+      var ocrEl = document.getElementById("ocrStatus");
+      if (ocrEl) {
+        ocrEl.innerText = slipImageBase64 ? "✅ पुरानी स्लिप लोड हो गई है (नई चुनकर बदल सकते हैं)" : "स्लिप स्कैन करने के लिए नीचे \"स्लिप (OCR)\" दबाएँ";
+        ocrEl.className = slipImageBase64 ? "small text-success fw-bold d-block" : "small text-muted d-block";
+      }
+
+      var sigImg = document.getElementById("sigPreviewImg");
+      var sigHold = document.getElementById("sigPlaceholder");
+      if (item.signature && item.signature.length > 10) {
+        if (sigImg) { sigImg.src = fixDriveImageUrl(item.signature); sigImg.classList.remove("d-none"); }
+        if (sigHold) sigHold.classList.add("d-none");
+      } else {
+        clearSignature();
+      }
+
+      // 6. Save button ka text badal dein taaki pata chale Edit Mode hai
+      var saveBtn = document.getElementById("saveTxnBtn");
+      if (saveBtn) {
+        saveBtn.innerHTML = "✏️ बदलाव अपडेट करें (Update Transaction)";
+        saveBtn.className = "btn btn-warning text-dark w-100 fw-bold py-2.5 shadow-sm";
+      }
+
+      alert("✏️ Edit Mode चालू! ऊपर फॉर्म से बदलाव करके 'बदलाव अपडेट करें' दबाएँ।");
+    }
+
+    function saveEditedTxn() {
+      var idx = parseInt((document.getElementById("editTxnIdx") || {}).value, 10);
+      var item = globalTxnHistory[idx];
+      if (!item) return;
+
+      var name = ((document.getElementById("editTxnName") || {}).value || "").trim();
+      var mob = ((document.getElementById("editTxnMobile") || {}).value || "").trim();
+      var amt = ((document.getElementById("editTxnAmount") || {}).value || "").trim();
+      var gw = ((document.getElementById("editTxnGateway") || {}).value || "").trim();
+      var txnId = ((document.getElementById("editTxnId") || {}).value || "").trim().toUpperCase();
+      var type = (document.getElementById("editTxnType") || {}).value || item.type;
+      var remark = ((document.getElementById("editTxnRemark") || {}).value || "").trim() || "-";
+
+      if (!name || mob.length !== 10 || !amt || parseFloat(amt) <= 0) {
+        return alert("⚠️ सही नाम, 10-अंक मोबाइल नंबर और राशि भरें!");
+      }
+
+      var oldTxnId = item.txnId;
+      item.name = name;
+      item.mobile = mob;
+      item.amount = amt;
+      item.gateway = gw;
+      item.txnId = txnId;
+      item.type = type;
+      item.remark = remark;
+
+      try { localStorage.setItem("cache_txn_history", JSON.stringify(globalTxnHistory)); } catch(e) {}
+      closeModalPopup();
+      renderTxnHistoryTable();
+      calculateDayEndCash();
+      updateAllTabsOverview();
+      if (typeof updateTodayStarStrip === 'function') updateTodayStarStrip();
+
+      // Google Sheet / Server update call
+      if (typeof google !== 'undefined' && google.script && google.script.run && typeof google.script.run.updateTxnRecord === 'function') {
+        google.script.run.updateTxnRecord(oldTxnId, item);
+      } else if (SCRIPT_WEB_APP_URL) {
+        fetch(SCRIPT_WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({ action: "updateTxn", oldTxnId: oldTxnId, data: item })
+        }).catch(function() {});
+      }
+
+      alert("✅ लेन-देन अपडेट हो गया!");
+    }
+
+    function cancelTxnLongPress() {
+      clearTimeout(txnLongPressTimer);
+    }
+
+    function handleTxnCardClick(idx) {
+      if (txnLongPressTriggered) {
+        txnLongPressTriggered = false;
+        return;
+      }
+      openTxnDetailsModal(idx);
+    }
+
+    function deleteTxnWithPin(idx) {
+      var item = globalTxnHistory[idx];
+      if (!item) return;
+
+      var enteredPin = prompt(
+        "🗑️ इस लेन-देन को डिलीट करने के लिए PIN दर्ज करें:\n" +
+        (item.name || "-") + " | ₹" + (item.amount || 0) + " (" + (item.txnId || "-") + ")"
+      );
+      if (enteredPin === null) return;
+
+      if (String(enteredPin).trim() !== "414150") {
+        triggerHaptic('error');
+        alert("❌ गलत PIN! डिलीट रद्द किया गया।");
+        return;
+      }
+
+      if (!confirm("क्या आप वाकई " + (item.name || "-") + " (₹" + (item.amount || 0) + ") का लेन-देन डिलीट करना चाहते हैं?")) {
+        return;
+      }
+
+      globalTxnHistory.splice(idx, 1);
+      try { localStorage.setItem("cache_txn_history", JSON.stringify(globalTxnHistory)); } catch(e) {}
+      renderTxnHistoryTable();
+      calculateDayEndCash();
+      updateAllTabsOverview();
+      if (typeof updateTodayStarStrip === 'function') updateTodayStarStrip();
+
+      // Google Sheet / Server se bhi delete karne ke liye call
+      if (typeof google !== 'undefined' && google.script && google.script.run && typeof google.script.run.deleteTxnRecord === 'function') {
+        google.script.run.deleteTxnRecord(item.txnId);
+      } else if (SCRIPT_WEB_APP_URL) {
+        fetch(SCRIPT_WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({ action: "deleteTxn", txnId: item.txnId })
+        }).catch(function() {});
+      }
+
+      alert("🗑️ लेन-देन डिलीट हो गया!");
     }
 
     function parseAppTxnDate(dateStr) {
@@ -2791,6 +3092,7 @@
     function openTxnDetailsModal(index) {
       var item = globalTxnHistory[index];
       if (!item) return;
+      currentActiveTxnForSms = item;
 
       var recvImg = item.receiverPhoto ? fixDriveImageUrl(item.receiverPhoto) : "";
       var slipImg = item.slipPhoto ? fixDriveImageUrl(item.slipPhoto) : "";
@@ -2855,15 +3157,84 @@
       });
     }
 
+    var lastGeneratedSmsText = "";
+
+    function copyGeneratedSmsText() {
+      if (!lastGeneratedSmsText) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastGeneratedSmsText).then(function() {
+          alert("✅ SMS कॉपी हो गया! अब Messages या WhatsApp में Paste कर दें।");
+        }).catch(function() {
+          var ta = document.getElementById("smsPreviewTextarea");
+          if (ta) { ta.select(); document.execCommand("copy"); alert("✅ SMS कॉपी हो गया!"); }
+        });
+      } else {
+        var ta = document.getElementById("smsPreviewTextarea");
+        if (ta) { ta.select(); document.execCommand("copy"); alert("✅ SMS कॉपी हो गया!"); }
+      }
+    }
+
+    function sendFreeSimSms(mobile, msgText) {
+      var mob = String(mobile || "").replace(/\D/g, "").slice(-10);
+      if (mob.length !== 10) return alert("⚠️ सही 10-अंकों का मोबाइल नंबर नहीं है!");
+
+      lastGeneratedSmsText = msgText;
+      var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+      var sep = isIOS ? "&" : "?";
+      var smsUrl = "sms:+91" + mob + sep + "body=" + encodeURIComponent(msgText);
+      var waUrl = "https://api.whatsapp.com/send?phone=91" + mob + "&text=" + encodeURIComponent(msgText);
+
+      var html =
+        '<div class="p-1">' +
+          '<div class="mb-2 text-muted" style="font-size:10.5px;">मोबाइल नं.: <strong class="text-dark">+91 ' + mob + '</strong></div>' +
+          '<textarea id="smsPreviewTextarea" class="form-control form-control-sm bg-light mb-2.5" rows="7" readonly style="font-size:11px; line-height:1.45;">' + escapeHtml(msgText) + '</textarea>' +
+          '<div class="d-grid gap-2">' +
+            '<a href="' + smsUrl + '" class="btn btn-dark fw-bold py-2" style="border-radius:12px; font-size:12px;">✉️ SMS App खोलें (Mobile)</a>' +
+            '<button type="button" class="btn btn-primary fw-bold py-2" style="border-radius:12px; font-size:12px;" onclick="copyGeneratedSmsText()">📋 SMS Text Copy करें</button>' +
+            '<a href="' + waUrl + '" target="_blank" class="btn text-white fw-bold py-2" style="border-radius:12px; font-size:12px; background:#25D366; border:none;">💬 यही संदेश WhatsApp पर भेजें</a>' +
+          '</div>' +
+          '<small class="text-muted d-block mt-2 text-center" style="font-size:9.5px;">नोट: कंप्यूटर/Dev Mode में SMS ऐप नहीं खुलता, वहाँ Copy या WhatsApp यूज़ करें।</small>' +
+        '</div>';
+
+      showModalPopup("✉️ SMS भेजें", html);
+    }
+
+    var currentActiveTxnForSms = null;
+
     function sendModalDetailsToWhatsApp() {
       var modalBody = document.getElementById("modalBodyContent");
       if (!modalBody) return;
       var mMatch = modalBody.innerText.match(/\b\d{10}\b/);
-      var mob = mMatch ? mMatch[0] : prompt("ग्राहक का 10-अंकों का WhatsApp नंबर दर्ज करें:");
+      var mob = (currentActiveTxnForSms && currentActiveTxnForSms.mobile) ? currentActiveTxnForSms.mobile : (mMatch ? mMatch[0] : prompt("ग्राहक का 10-अंकों का WhatsApp नंबर दर्ज करें:"));
       if (!mob || mob.replace(/\D/g, '').length !== 10) return alert("⚠️ सही मोबाइल नंबर भरें!");
       mob = mob.replace(/\D/g, '').slice(-10);
       var msg = "*🚩 माँ गंगा जन सेवा केंद्र 🚩*\nआपकी रसीद सुरक्षित है।\nPro: अनुराग शाक्य | Mo: 9761414105";
       window.open("https://api.whatsapp.com/send?phone=91" + mob + "&text=" + encodeURIComponent(msg), "_blank");
+    }
+
+    function sendModalDetailsToSMS() {
+      var item = currentActiveTxnForSms;
+      if (item && item.mobile) {
+        var msg = "नमस्कार " + (item.name || "ग्राहक") + " जी,\n" +
+          "आपका लेन-देन सफलतापूर्वक पूरा हो गया है। विवरण नीचे दिया गया है:\n\n" +
+          "प्रकार: " + (item.type || "-") + "\n" +
+          "राशि: ₹" + parseFloat(item.amount || 0).toFixed(2) + "\n" +
+          "RRN/UTR नं.: " + (item.txnId || "-") + "\n" +
+          "खाता/ID: " + (item.aadhaar || "-") + "\n" +
+          "दिनांक व समय: " + (item.date || "-") + "\n" +
+          "रिमार्क: " + (item.remark || "-") + "\n\n" +
+          "धन्यवाद!\n" +
+          "माँ गंगा जन सेवा केंद्र, कैरावली\n" +
+          "अनुराग शाक्य | मो. 9761414105";
+        sendFreeSimSms(item.mobile, msg);
+        return;
+      }
+      var modalBody = document.getElementById("modalBodyContent");
+      var mMatch = modalBody ? modalBody.innerText.match(/\b\d{10}\b/) : null;
+      var mob = mMatch ? mMatch[0] : prompt("ग्राहक का 10-अंकों का मोबाइल नंबर दर्ज करें:");
+      if (!mob) return;
+      var fallbackMsg = "नमस्कार,\nआपका लेन-देन सुरक्षित रूप से सेव हो गया है।\n\nधन्यवाद!\nमाँ गंगा जन सेवा केंद्र, कैरावली\nअनुराग शाक्य | मो. 9761414105";
+      sendFreeSimSms(mob, fallbackMsg);
     }
 
     // ==========================================
@@ -3098,10 +3469,11 @@
             '<div class="text-end"><strong class="text-dark" style="font-size:13.5px;">Rs. ' + escapeHtml(row.total) + '</strong></div>' +
           '</div>' +
           '<div class="d-flex gap-1 mt-2 pt-2 border-top">' +
-            '<button type="button" class="btn btn-sm btn-outline-danger flex-fill fw-bold py-1 px-1" style="font-size:9.5px;" onclick="generateInvoicePDF(globalInvoiceHistory[' + idx + '])">📄 PDF</button>' +
-            '<button type="button" class="btn btn-sm text-white flex-fill fw-bold py-1 px-1" style="font-size:9.5px;background:#25D366;border:none;" onclick="sendHistoryInvoiceWhatsApp(' + idx + ')">💬 WA</button>' +
-            '<button type="button" class="btn btn-sm btn-outline-primary flex-fill fw-bold py-1 px-1" style="font-size:9.5px;" onclick="openEditInvoiceModal(' + idx + ')">✏️ Edit</button>' +
-            '<button type="button" class="btn btn-sm btn-outline-secondary flex-fill fw-bold py-1 px-1" style="font-size:9.5px;" onclick="deleteInvoiceWithPin(' + idx + ')">🗑️ Del</button>' +
+            '<button type="button" class="btn btn-sm btn-outline-danger flex-fill fw-bold py-1 px-1" style="font-size:9px;" onclick="generateInvoicePDF(globalInvoiceHistory[' + idx + '])">📄 PDF</button>' +
+            '<button type="button" class="btn btn-sm text-white flex-fill fw-bold py-1 px-1" style="font-size:9px;background:#25D366;border:none;" onclick="sendHistoryInvoiceWhatsApp(' + idx + ')">💬 WA</button>' +
+            '<button type="button" class="btn btn-sm btn-dark flex-fill fw-bold py-1 px-1" style="font-size:9px;" onclick="sendHistoryInvoiceSMS(' + idx + ')">✉️ SMS</button>' +
+            '<button type="button" class="btn btn-sm btn-outline-primary flex-fill fw-bold py-1 px-1" style="font-size:9px;" onclick="openEditInvoiceModal(' + idx + ')">✏️</button>' +
+            '<button type="button" class="btn btn-sm btn-outline-secondary flex-fill fw-bold py-1 px-1" style="font-size:9px;" onclick="deleteInvoiceWithPin(' + idx + ')">🗑️</button>' +
           '</div>' +
         '</div>';
       }).join('');
@@ -3212,6 +3584,38 @@
         }).catch(function() {});
       }
       alert("🗑️ Bill (" + inv.invNo + ") डिलीट हो गया!");
+    }
+    function sendHistoryInvoiceSMS(idx) {
+      var d = globalInvoiceHistory[idx];
+      if (!d || !d.mobile || String(d.mobile).replace(/\D/g, '').length !== 10) {
+        return alert("⚠️ सही 10-अंकों का मोबाइल नंबर नहीं है!");
+      }
+      var itemsText = "";
+      if (d.items && d.items.length > 0) {
+        d.items.forEach(function(it, i) {
+          var q = parseFloat(it.qty || 1);
+          var r = parseFloat(it.rate || 0);
+          itemsText += (i + 1) + ". " + it.desc + " (" + q + " x ₹" + r.toFixed(0) + ") = ₹" + (q * r).toFixed(0) + "\n";
+        });
+      } else if (d.summary) {
+        itemsText = "• " + d.summary + "\n";
+      }
+
+      var bal = parseFloat(d.balance || 0);
+      var msg = "नमस्कार " + (d.name || "ग्राहक") + " जी,\n" +
+        "आपके बिल का पूरा विवरण नीचे दिया गया है:\n\n" +
+        "बिल नं.: " + (d.invNo || "-") + "\n" +
+        "दिनांक: " + (d.date || "-") + "\n" +
+        (itemsText ? ("\nसामान / सेवा:\n" + itemsText + "\n") : "\n") +
+        "कुल बिल: ₹" + parseFloat(d.total || 0).toFixed(2) + "\n" +
+        "जमा राशि: ₹" + parseFloat(d.paid || 0).toFixed(2) + "\n" +
+        (bal > 0
+          ? ("बाकी राशि (उधार): ₹" + bal.toFixed(2) + "\nUPI भुगतान: " + (globalShopSettings.upiId || "anuragkumarshakya@ptaxis") + "\n")
+          : "स्थिति: पूरा भुगतान प्राप्त (PAID)\n") +
+        "\nधन्यवाद!\n" +
+        "माँ गंगा जन सेवा केंद्र, कैरावली\n" +
+        "अनुराग शाक्य | मो. 9761414105";
+      sendFreeSimSms(d.mobile, msg);
     }
 
     function sendHistoryInvoiceWhatsApp(idx) {
@@ -4495,9 +4899,10 @@ txnExportList.forEach(function(item, index) {
       if (!cInv.length && !cTxn.length && !cDoc.length) {
         box.classList.remove("d-none");
         box.innerHTML = '<div class="text-center text-muted py-1 mb-2">⚠️ नया नंबर! कोई पुराना रिकॉर्ड नहीं है।</div>' +
-          '<div class="d-flex gap-2">' +
-            '<button type="button" class="btn btn-sm btn-primary w-50 fw-bold" style="font-size:10px;" onclick="quickStartInvoiceForCustomer(\'' + mobile + '\', \'Customer\')">🧾 नया बिल</button>' +
-            '<button type="button" class="btn btn-sm btn-success w-50 fw-bold" style="font-size:10px;" onclick="quickStartTxnForCustomer(\'' + mobile + '\', \'Customer\')">💸 नया लेन-देन</button>' +
+          '<div class="d-flex gap-1">' +
+            '<button type="button" class="btn btn-sm btn-primary flex-fill fw-bold px-1" style="font-size:9.5px;" onclick="quickStartInvoiceForCustomer(\'' + mobile + '\', \'Customer\')">🧾 नया बिल</button>' +
+            '<button type="button" class="btn btn-sm btn-success flex-fill fw-bold px-1" style="font-size:9.5px;" onclick="quickStartTxnForCustomer(\'' + mobile + '\', \'Customer\')">💸 नया लेन-देन</button>' +
+            '<button type="button" class="btn btn-sm btn-warning text-dark flex-fill fw-bold px-1" style="font-size:9.5px;" onclick="openQuickNewServiceModal(\'' + mobile + '\', \'\')">🛠️ नई सेवा</button>' +
           '</div>';
         return;
       }
@@ -4540,8 +4945,9 @@ txnExportList.forEach(function(item, index) {
           '<span class="badge ' + (totalPending > 0 ? 'bg-danger' : 'bg-success') + '">' + (totalPending > 0 ? 'उधार: Rs.' + totalPending.toFixed(0) : 'No Due') + '</span>' +
         '</div>' +
         '<div class="d-flex gap-1 mb-1.5">' +
-          '<button type="button" class="btn btn-sm btn-primary py-1 w-50 fw-bold" style="font-size:9.5px;" onclick="quickStartInvoiceForCustomer(\'' + mobile + '\', \'' + safeName + '\')">🧾 + नया बिल</button>' +
-          '<button type="button" class="btn btn-sm btn-success py-1 w-50 fw-bold" style="font-size:9.5px;" onclick="quickStartTxnForCustomer(\'' + mobile + '\', \'' + safeName + '\')">💸 + नया लेन-देन</button>' +
+          '<button type="button" class="btn btn-sm btn-primary py-1 flex-fill fw-bold px-1" style="font-size:9.5px;" onclick="quickStartInvoiceForCustomer(\'' + mobile + '\', \'' + safeName + '\')">🧾 नया बिल</button>' +
+          '<button type="button" class="btn btn-sm btn-success py-1 flex-fill fw-bold px-1" style="font-size:9.5px;" onclick="quickStartTxnForCustomer(\'' + mobile + '\', \'' + safeName + '\')">💸 लेन-देन</button>' +
+          '<button type="button" class="btn btn-sm btn-warning text-dark py-1 flex-fill fw-bold px-1" style="font-size:9.5px;" onclick="openQuickNewServiceModal(\'' + mobile + '\', \'' + safeName + '\')">🛠️ नई सेवा</button>' +
         '</div>' +
         '<div class="d-flex gap-1 mb-2">' +
           '<button type="button" class="btn btn-sm btn-outline-danger py-1 w-50 fw-bold" style="font-size:9.5px;" onclick="downloadCustomerReportPDF(\'' + mobile + '\', \'' + safeName + '\')">📄 PDF</button>' +
@@ -4562,6 +4968,102 @@ txnExportList.forEach(function(item, index) {
       if (document.getElementById('txnMobile')) document.getElementById('txnMobile').value = mobile;
       if (document.getElementById('txnName')) document.getElementById('txnName').value = name;
       checkCRM(mobile, 'txnName', 'txnAadhaar', null);
+    }
+
+    function openQuickNewServiceModal(mobile, name) {
+      var safeNameVal = (name && name !== 'Customer' && name !== '-') ? escapeHtml(name) : '';
+      var html =
+        '<div class="p-1">' +
+          '<div class="row g-2 mb-2">' +
+            '<div class="col-6"><label class="form-label-sm">📱 मोबाइल नंबर *</label><input type="tel" id="qSrvMobile" class="form-control form-control-sm fw-bold bg-light" maxlength="10" value="' + escapeHtml(mobile || '') + '" readonly></div>' +
+            '<div class="col-6"><label class="form-label-sm">👤 ग्राहक का नाम *</label><input type="text" id="qSrvName" class="form-control form-control-sm fw-bold" placeholder="Name" value="' + safeNameVal + '"></div>' +
+          '</div>' +
+          '<div class="mb-2">' +
+            '<label class="form-label-sm">🛠️ कौन सी सेवा ली? *</label>' +
+            '<select id="qSrvType" class="form-select form-select-sm fw-bold text-primary" onchange="toggleQuickOtherServiceBox(this.value)">' +
+              '<option value="PAN Card">PAN Card</option>' +
+              '<option value="Aadhaar Card Download">Aadhaar Card Download</option>' +
+              '<option value="Lamination">Lamination</option>' +
+              '<option value="Wire">Wire (तार / बिजली सामान)</option>' +
+              '<option value="Print Out">Print Out</option>' +
+              '<option value="Photo Banwaye">Photo Banwaye (पासपोर्ट फोटो)</option>' +
+              '<option value="Pankha Sahi Karaya">Pankha Sahi Karaya (पंखा रिपेयरिंग)</option>' +
+              '<option value="Cooler / Motor Repair">Cooler / Motor Repair</option>' +
+              '<option value="Aay / Jati / Niwas">आय / जाति / निवास प्रमाण पत्र</option>' +
+              '<option value="Voter ID">Voter ID</option>' +
+              '<option value="Mobile Accessories">Mobile Accessories</option>' +
+              '<option value="Other">Other (अन्य — खुद लिखें)</option>' +
+            '</select>' +
+          '</div>' +
+          '<div class="mb-2 d-none" id="qSrvOtherBox">' +
+            '<label class="form-label-sm text-danger">✍️ सेवा का नाम लिखें *</label>' +
+            '<input type="text" id="qSrvOtherInput" class="form-control form-control-sm fw-bold" placeholder="जैसे: इनवर्टर चेक, चार्जर, फॉर्म...">' +
+          '</div>' +
+          '<div class="row g-2 mb-3">' +
+            '<div class="col-5"><label class="form-label-sm text-success">चार्ज / राशि (₹) *</label><input type="number" id="qSrvCharge" class="form-control form-control-sm fw-bold text-success" placeholder="0"></div>' +
+            '<div class="col-7"><label class="form-label-sm">💬 रिमार्क (Optional)</label><input type="text" id="qSrvRemarks" class="form-control form-control-sm" placeholder="Notes..."></div>' +
+          '</div>' +
+          '<button type="button" class="btn btn-warning text-dark w-100 fw-bold py-2" style="border-radius:12px;" onclick="saveQuickNewServiceEntry()">💾 सेवा सेव करें</button>' +
+        '</div>';
+
+      showModalPopup("🛠️ नई सेवा जोड़ें", html);
+    }
+
+    function toggleQuickOtherServiceBox(val) {
+      var box = document.getElementById("qSrvOtherBox");
+      if (!box) return;
+      if (val === "Other") {
+        box.classList.remove("d-none");
+        var inp = document.getElementById("qSrvOtherInput");
+        if (inp) inp.focus();
+      } else {
+        box.classList.add("d-none");
+      }
+    }
+
+    function saveQuickNewServiceEntry() {
+      var mob = ((document.getElementById("qSrvMobile") || {}).value || "").trim();
+      var name = ((document.getElementById("qSrvName") || {}).value || "").trim();
+      var type = (document.getElementById("qSrvType") || {}).value || "Other";
+      var otherText = ((document.getElementById("qSrvOtherInput") || {}).value || "").trim();
+      var charge = ((document.getElementById("qSrvCharge") || {}).value || "").trim();
+      var remarks = ((document.getElementById("qSrvRemarks") || {}).value || "").trim() || "-";
+
+      if (!name || mob.length !== 10) return alert("⚠️ ग्राहक का नाम और सही 10-अंक मोबाइल नंबर भरें!");
+      if (type === "Other") {
+        if (!otherText) return alert("⚠️ कृपया 'Other' सेवा का नाम लिखें!");
+        type = otherText;
+      }
+      if (!charge || parseFloat(charge) < 0) return alert("⚠️ सही राशि दर्ज करें!");
+
+      var rec = {
+        date: new Date().toLocaleDateString('en-IN'),
+        name: name,
+        mobile: mob,
+        address: "N/A",
+        docType: type,
+        status: "Delivered",
+        charge: charge,
+        remarks: remarks,
+        signature: "",
+        entryDoneBy: (currentLoggedInUser && currentLoggedInUser.name) ? currentLoggedInUser.name : "Anurag Shakya"
+      };
+
+      globalDocHistory.unshift(rec);
+      renderDocHistoryTable();
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run.saveDocRecord(rec);
+      } else if (SCRIPT_WEB_APP_URL) {
+        fetch(SCRIPT_WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({ action: "saveDoc", data: rec })
+        }).catch(function() {});
+      }
+
+      closeModalPopup();
+      searchCustomer360(mob);
+      alert("✅ नई सेवा (" + type + ") सेव हो गई!");
     }
 
     function downloadCustomerReportPDF(mobile, name) {
@@ -5127,12 +5629,149 @@ txnExportList.forEach(function(item, index) {
       });
     }
 
+    // ==========================================
+    // SMART EXTRAS: DARK MODE, SHORTCUTS, NOTE COUNTER, DAY CLOSE & LIVE STRIP
+    // ==========================================
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+      var isDark = document.body.classList.contains("dark-mode");
+      localStorage.setItem("mg_csc_dark_mode", isDark ? "1" : "0");
+      var btn = document.getElementById("darkModeToggleBtn");
+      if (btn) btn.innerText = isDark ? "☀️" : "🌙";
+    }
+
+    function applySavedDarkMode() {
+      if (localStorage.getItem("mg_csc_dark_mode") === "1") {
+        document.body.classList.add("dark-mode");
+        var btn = document.getElementById("darkModeToggleBtn");
+        if (btn) btn.innerText = "☀️";
+      }
+    }
+
+    function updateTodayStarStrip() {
+      var todayStr = new Date().toLocaleDateString('en-IN');
+      var todayDateStr = new Date().toDateString();
+      var custSet = {};
+      var aepsTotal = 0;
+      var billsTotal = 0;
+
+      (globalTxnHistory || []).forEach(function(t) {
+        if ((t.date || '').indexOf(todayStr) !== -1) {
+          if (t.mobile) custSet[t.mobile] = true;
+          if (/aeps/i.test(t.type || '')) aepsTotal += parseFloat(t.amount || 0);
+        }
+      });
+      (globalInvoiceHistory || []).forEach(function(inv) {
+        var dt = parseAppTxnDate(inv.date);
+        if (dt && dt.toDateString() === todayDateStr) {
+          if (inv.mobile && inv.mobile !== "0000000000") custSet[inv.mobile] = true;
+          billsTotal += parseFloat(inv.total || 0);
+        }
+      });
+
+      var cEl = document.getElementById("starTodayCustCount");
+      var aEl = document.getElementById("starTodayAeps");
+      var bEl = document.getElementById("starTodayBills");
+      if (cEl) cEl.innerText = Object.keys(custSet).length;
+      if (aEl) aEl.innerText = "₹" + aepsTotal.toFixed(0);
+      if (bEl) bEl.innerText = "₹" + billsTotal.toFixed(0);
+    }
+
+    function openCashNoteCounterModal() {
+      var notes = [500, 200, 100, 50, 20, 10];
+      var rowsHtml = notes.map(function(n) {
+        return '<div class="d-flex align-items-center justify-content-between mb-1.5">' +
+          '<strong class="text-dark" style="width:65px;font-size:12px;">₹' + n + ' ×</strong>' +
+          '<input type="number" min="0" value="" placeholder="0" class="form-control form-control-sm text-center fw-bold cash-note-inp" data-note="' + n + '" style="width:85px;" oninput="recalcCashNotes()">' +
+          '<strong class="text-end text-primary" id="noteSub_' + n + '" style="width:85px;font-size:12px;">₹0</strong>' +
+        '</div>';
+      }).join('');
+
+      var html =
+        '<div class="p-1">' +
+          rowsHtml +
+          '<div class="p-2.5 rounded-3 bg-light border mt-2 text-center">' +
+            '<small class="text-muted d-block" style="font-size:10px;">कुल गिना हुआ कैश (Physical Cash)</small>' +
+            '<h4 class="fw-bold text-success m-0" id="totalPhysicalCash">₹0</h4>' +
+            '<div id="cashDiffMatchText" class="fw-bold mt-1" style="font-size:10.5px;"></div>' +
+          '</div>' +
+        '</div>';
+
+      showModalPopup("💵 नोट गिनने का काउंटर", html);
+      recalcCashNotes();
+    }
+
+    function recalcCashNotes() {
+      var total = 0;
+      document.querySelectorAll(".cash-note-inp").forEach(function(inp) {
+        var n = parseInt(inp.getAttribute("data-note"), 10);
+        var qty = parseInt(inp.value, 10) || 0;
+        var sub = n * qty;
+        total += sub;
+        var subEl = document.getElementById("noteSub_" + n);
+        if (subEl) subEl.innerText = "₹" + sub;
+      });
+      var totEl = document.getElementById("totalPhysicalCash");
+      if (totEl) totEl.innerText = "₹" + total;
+
+      var netCashText = (document.getElementById("dayNetCash") || {}).innerText || "0";
+      var systemCash = parseFloat(netCashText.replace(/[^\d.-]/g, "")) || 0;
+      var diff = total - systemCash;
+      var matchEl = document.getElementById("cashDiffMatchText");
+      if (matchEl) {
+        if (Math.abs(diff) < 1) matchEl.innerHTML = '<span class="text-success">✅ हिसाब बिल्कुल बराबर है! (App: ₹' + systemCash.toFixed(0) + ')</span>';
+        else if (diff > 0) matchEl.innerHTML = '<span class="text-primary">📈 ₹' + diff.toFixed(0) + ' ज़्यादा हैं (App: ₹' + systemCash.toFixed(0) + ')</span>';
+        else matchEl.innerHTML = '<span class="text-danger">⚠️ ₹' + Math.abs(diff).toFixed(0) + ' कम हैं (App: ₹' + systemCash.toFixed(0) + ')</span>';
+      }
+    }
+
+    function sendDayCloseWhatsAppReport() {
+      var todayStr = new Date().toLocaleDateString('en-IN');
+      var cashIn = (document.getElementById("dayCashIn") || {}).innerText || "₹0";
+      var cashOut = (document.getElementById("dayCashOut") || {}).innerText || "₹0";
+      var netCash = (document.getElementById("dayNetCash") || {}).innerText || "₹0";
+      var todaySale = (document.getElementById("statTodayTotal") || {}).innerText || "₹0";
+      var totalDue = (document.getElementById("statPendingCount") || {}).innerText || "₹0";
+      var custCnt = (document.getElementById("starTodayCustCount") || {}).innerText || "0";
+      var aeps = (document.getElementById("starTodayAeps") || {}).innerText || "₹0";
+
+      var msg = "*📊 दुकान बंद (Day Closing) रिपोर्ट*\n" +
+        "📅 तारीख: " + todayStr + "\n" +
+        "───────────────────\n" +
+        "👥 आज के कुल ग्राहक: " + custCnt + "\n" +
+        "💵 AePS निकासी: " + aeps + "\n" +
+        "🧾 आज की बिक्री (Bills): " + todaySale + "\n" +
+        "📥 नकद आया (Cash In): " + cashIn + "\n" +
+        "📤 नकद दिया (Cash Out): " + cashOut + "\n" +
+        "💰 गल्ले में नकद (Net): " + netCash + "\n" +
+        "📖 कुल बाकी उधार: " + totalDue + "\n" +
+        "───────────────────\n" +
+        "माँ गंगा जन सेवा केंद्र, कैरावली\n" +
+        "अनुराग शाक्य | मो. 9761414105";
+
+      window.open("https://api.whatsapp.com/send?phone=919761414105&text=" + encodeURIComponent(msg), "_blank");
+    }
+
+    // Desktop Keyboard Shortcuts (Alt + 1/2/3/4/5/Q)
+    document.addEventListener("keydown", function(e) {
+      if (!e.altKey) return;
+      var k = e.key.toLowerCase();
+      if (k === '1') { e.preventDefault(); openAppSection('dashboard-home-sec'); }
+      else if (k === '2') { e.preventDefault(); openAppSection('transaction-sec'); }
+      else if (k === '3') { e.preventDefault(); openAppSection('invoice-sec'); }
+      else if (k === '4') { e.preventDefault(); openAppSection('stock-sec'); fetchStockData(); }
+      else if (k === '5') { e.preventDefault(); openAppSection('udhar-khata-sec'); loadUdharKhataData(); }
+      else if (k === 'q') { e.preventDefault(); openCounterPaymentQrModal(); }
+    });
+
     // Auto-load local modules on DOM ready
     document.addEventListener("DOMContentLoaded", function() {
       applySavedTheme();
+      applySavedDarkMode();
       loadCscRateList();
       loadDocHubForms();
       loadAppQuickNotes();
+      setInterval(updateTodayStarStrip, 3000);
       try { var cr = localStorage.getItem("cache_repair_history"); if (cr) { globalRepairHistory = JSON.parse(cr); renderRepairHistoryTable(); } } catch(e) {}
     });
   </script>
